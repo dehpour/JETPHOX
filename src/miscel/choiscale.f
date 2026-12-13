@@ -121,23 +121,24 @@ c Each set is used with the treatment it was fitted with. The choice is printed 
 	end
 c
 c give the hadron its mass (called in gfill when imass_kind() is not 0), with every scale choice.
-c JETPHOX makes a massless hadron p'. In the partonic c.m. frame the massive hadron p keeps the direction of p'; its size depends on the meaning of the FF variable z:
+c JETPHOX makes a massless hadron p'. In the hadronic c.m. frame (the frame of JETPHOX) the massive hadron p keeps the
+c direction of p'; its size depends on the meaning of the FF variable z:
 c   AKK08 (Nucl. Phys. B803 (2008) 42, eqs. 35-39), light-cone fraction: 2|p'| = |p| + E, so |p| = |p'| - mh^2/(4|p'|)
 c   NNFF1.0 (Eur. Phys. J. C77 (2017) 516, eq. 2.4), energy fraction: E = |p'|, so |p| = sqrt(|p'|^2 - mh^2)
+c The frame is fixed, so the result depends only on the hadron momentum: real and collinear-subtraction events with the
+c same hadron get the same massive hadron (a frame built from the final partons would differ between a real event with
+c an initial-state collinear parton and its counterterm, which is not collinear safe at NLO).
 c The event weight is not changed: filling the histograms with the massive pt and y gives the Jacobian (for AKK08 this is the factor 1/R^2 of eq. 38).
 c If the parton is too soft to make a hadron of mass mh, pt = -1 is returned, so the event fails the pt cut.
-c in : pt, y = massless hadron in the hadronic c.m. frame; etot, pztot = energy and p_z of the partons of the final state
+c in : pt, y = massless hadron in the hadronic c.m. frame
 c out: pt, y = transverse momentum and true rapidity of the massive hadron
-	subroutine hadron_mass_kin(pt,y,etot,pztot)
+	subroutine hadron_mass_kin(pt,y)
 	implicit real*8 (a-h,l-z)
 	external hadron_mass,imass_kind
 	xm = hadron_mass()
 	if (xm.eq.0.d0) return
-c rapidity of the partonic c.m. frame
-	eta = 0.5d0*dlog((etot+pztot)/(etot-pztot))
-c massless hadron in the partonic c.m. frame (its rapidity is its pseudorapidity yf)
-	yf = y - eta
-	pabs = pt*dcosh(yf)
+c massless hadron: its rapidity is its pseudorapidity
+	pabs = pt*dcosh(y)
 c size of the momentum of the massive hadron
 	if (imass_kind().eq.1) then
 	  pnew = pabs - xm**2/(4.d0*pabs)
@@ -151,9 +152,9 @@ c size of the momentum of the massive hadron
 	endif
 c massive hadron, same direction as the massless one
 	pt = pt*pnew/pabs
-	pz = pt*dsinh(yf)
+	pz = pt*dsinh(y)
 	xmt = dsqrt(pt**2+xm**2)
-c true rapidity, boosted back to the hadronic c.m. frame
-	y = dlog((pz+dsqrt(pz**2+xmt**2))/xmt) + eta
+c true rapidity
+	y = dlog((pz+dsqrt(pz**2+xmt**2))/xmt)
 	return
 	end

@@ -206,18 +206,9 @@ c cut en phi pour ALICE et sa tranche de Camembert
 ** 	phi_max = 1.745329252
 ** 	cut_phi = (fi3.ge.phi_min.and.fi3.le.phi_max)	
 	cut_phi = .true.	
-c hadron mass in the kinematics for AKK08 and NNFF1.0 (functions imass_kind and hadron_mass_kin in choiscale.f).
+c hadron mass in the kinematics for AKK08 and NNFF1.0 (functions imass_kind and hadron_mass_kin in choiscale.f), in the hadronic c.m. frame.
 c This is done here, after the massless pt3 was used above (pt5, edep), so only the cuts and the histograms see the massive pt3 and y3.
-c Particle 1 is the hadron and carries the fraction xx3 of its parton, so the partons of the final state are particle 1 divided by xx3 plus particle 2 (and 3).
-	if (imass_kind().ne.0) then
-	  etot = xe(1)/xx3 + xe(2)
-	  pztot = xpz(1)/xx3 + xpz(2)
-	  if (ntrack.eq.3) then
-	    etot = etot + xe(3)
-	    pztot = pztot + xpz(3)
-	  endif
-	  call hadron_mass_kin(pt3,y3,etot,pztot)
-	endif
+	if (imass_kind().ne.0) call hadron_mass_kin(pt3,y3)
 	rapidite = (y3.le.ymax.and.y3.ge.ymin)
 	pete = pt3.ge.ptgamma_min
 c
