@@ -17,6 +17,7 @@
   - NNFF1.0, energy fraction $z = 2E_h/\sqrt{s}$: $E_h = |\vec p\,'|$, i.e. $|\vec p| = \sqrt{|\vec p\,'|^2 - m_h^2}$ ([NNFF1.0](https://arxiv.org/abs/1706.07049), eqs. 2.2 and 2.4).
 
   The two definitions of $z$ differ at order $m_h^2/(s z^2)$, so each set gets its own. All other FF sets keep the massless hadron. Cuts and histograms use the true $p_T$ and rapidity of the hadron (histo output only). The true $p_T$ is lower than the massless one and the rapidity moves towards the partonic c.m. rapidity, so generate a somewhat wider $p_T$ and $y$ range than the histograms.
+- **AKK08 gluon FF for single charges**: for $\pi^+$, $\pi^-$, $K^+$, $K^-$, $p$, $\bar p$, $h^+$, $h^-$ (FF codes `0113`, `0114`, `0124`, `0125`, `0132`, `0133`, `0142`, `0143`) the original `AKK08wrap` (`frag/akk08/akk08.f`) never set the gluon FF, so the gluon took whatever value was in memory. This is a bug of the original code. The gluon FF is now half the charge-summed one (AKK08 has no gluon charge asymmetry). The charge-summed codes (e.g. `0131`) were not affected.
 
 ## Install
 

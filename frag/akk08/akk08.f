@@ -19,6 +19,9 @@ c 121 K^+
 c 122 K^-
 c 131 p
 c 132 anti-p
+c patch: the loops start at i=0, so the gluon FF DH(0) is set too.
+c Before, DH(0) was never set and the gluon took whatever was in memory.
+c DHDIFF(0)=0, so the gluon FF is half the charge-summed one.
 
       if(ih.le.100)then
          CALL AKK08(IH,Z,Q,DH)
@@ -26,28 +29,28 @@ c 132 anti-p
          if((ih.eq.101).or.(ih.eq.102))then
             CALL AKK08(9,Z,Q,DHSUM)
             CALL AKK08(10,Z,Q,DHDIFF)
-            do i=1,10
+            do i=0,10
                if(ih.eq.101)DH(i)=0.5D0*(DHSUM(i)+DHDIFF(i))
                if(ih.eq.102)DH(i)=0.5D0*(DHSUM(i)-DHDIFF(i))
             enddo
          elseif((ih.eq.111).or.(ih.eq.112))then
             CALL AKK08(1,Z,Q,DHSUM)
             CALL AKK08(11,Z,Q,DHDIFF)
-            do i=1,10
+            do i=0,10
                if(ih.eq.111)DH(i)=0.5D0*(DHSUM(i)+DHDIFF(i))
                if(ih.eq.112)DH(i)=0.5D0*(DHSUM(i)-DHDIFF(i))
             enddo
          elseif((ih.eq.121).or.(ih.eq.122))then
             CALL AKK08(2,Z,Q,DHSUM)
             CALL AKK08(12,Z,Q,DHDIFF)
-            do i=1,10
+            do i=0,10
                if(ih.eq.121)DH(i)=0.5D0*(DHSUM(i)+DHDIFF(i))
                if(ih.eq.122)DH(i)=0.5D0*(DHSUM(i)-DHDIFF(i))
             enddo
          elseif((ih.eq.131).or.(ih.eq.132))then
             CALL AKK08(3,Z,Q,DHSUM)
             CALL AKK08(13,Z,Q,DHDIFF)
-            do i=1,10
+            do i=0,10
                if(ih.eq.131)DH(i)=0.5D0*(DHSUM(i)+DHDIFF(i))
                if(ih.eq.132)DH(i)=0.5D0*(DHSUM(i)-DHDIFF(i))
             enddo
