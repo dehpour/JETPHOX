@@ -7,7 +7,7 @@
 - **Build fixes** for current compilers (gfortran ≥ 10, perl ≥ 5.26):
   - `frag/Makefile`, `pdfa/Makefile`: `-fallow-argument-mismatch -std=legacy`.
   - `working/Makefile`: `root-config` from `PATH`.
-  - `working/start.pl`: runs as `perl start.pl` (it finds its own `.pm` files); `${pt_max}D0` fix (needed when $\sqrt{s}/2$ is not an integer); `dssz` added so that nPDF code 10 (DSSZ) works.
+  - `working/start.pl`: runs as `perl start.pl` (it finds its own `.pm` files); `${pt_max}D0` fix (needed when $\sqrt{s}/2$ is not an integer); `dssz` added so that nPDF code 10 (DSSZ) works; if the LHAPDF path in the parameter file does not exist (e.g. the default `/usr/local`), the one of `lhapdf-config` is used.
 - **HTCondor** submission (`condor/`): one single-core job per parameter file, each in its own scratch copy, so many runs go in parallel (JETPHOX itself is single-threaded).
 - **nNNPDF3.0 nuclear PDFs** through LHAPDF 6: nPDF code `12` (`pdfa/nnnpdf30_bridge.cc`, `pdfa/pdfa.f`). The nucleus is the one of H1/H2 (`aaazzz`, e.g. `004002` = $^4$He). JETPHOX takes the bound-proton/free-proton ratio of nNNPDF3.0 and applies it to its own proton PDF. Available $A$: 2, 4, 6, 9, 12, 14, 16, 27, 31, 40, 56, 64, 108, 119, 131, 184, 197, 208. NLO only, central member.
 - **NNFF1.0 fragmentation functions** through LHAPDF 6: FF code `16yy` (`frag/nnff10_bridge.cc`, `frag/fragmentation.f`). Hadrons `yy`: 10, 11, 13, 14 for $\pi^\pm$; 20, 21, 24, 25 for $K^\pm$; 30, 31, 32, 33 for $p$, $\bar p$ (e.g. `1633` = $\bar p$); no $\pi^0$. LO or NLO following the H.O. flag, central member.
@@ -33,7 +33,6 @@ export LHAPDF_DATA_PATH=<sets>:$LHAPDF_DATA_PATH
 Then build and run from `working/`:
 
 ```bash
-sed -i "s|^/usr/local\$|$(lhapdf-config --prefix)|" parameter.indat   # LHAPDF path
 perl start.pl          # builds everything, default card: p+p, CT10
 ./runlhc.exe
 ```

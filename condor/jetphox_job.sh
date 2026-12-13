@@ -40,16 +40,15 @@ echo "*** install copied to $W ($(du -sh "$W" | cut -f1)), $(date)"
 cd "$W/working"
 cp "$PFILE" job_parameter.indat || { echo "*** ERROR: cannot read $PFILE"; exit 1; }
 cp "$HFILE" job_histo.indat || { echo "*** ERROR: cannot read $HFILE"; exit 1; }
-# if the LHAPDF path is still the default (/usr/local), use the LHAPDF of this node
-sed -i "s|^/usr/local\$|$(lhapdf-config --prefix)|" job_parameter.indat
 RUN=$(grep -v '^#' job_parameter.indat | grep -m1 -v '^[[:space:]]*$' | tr -d '[:space:]')
 HNAME=$(grep -v '^#' job_parameter.indat | grep -v '^[[:space:]]*$' | sed -n 2p | tr -d '[:space:]')
 echo "*** run name $RUN, histo name $HNAME"
 [ -n "$RUN" ] && [ -n "$HNAME" ] || { echo "*** ERROR: no run/histo name in $PFILE"; exit 1; }
 
 perl start.pl --parameter job_parameter.indat --histo job_histo.indat > build_$RUN.log 2>&1
-if [ ! -x "run$RUN.exe" ]; then
-    echo "*** ERROR: start.pl did not make run$RUN.exe"; tail -50 build_$RUN.log; exit 1
+# start.pl always writes the run script run<run>.exe; the program itself is onehad<run>.exe (hadrons) or onephot<run>.exe (photons)
+if [ ! -x "run$RUN.exe" ] || { [ ! -x "onehad$RUN.exe" ] && [ ! -x "onephot$RUN.exe" ]; }; then
+    echo "*** ERROR: the JETPHOX program was not built, end of build_$RUN.log:"; tail -50 build_$RUN.log; exit 1
 fi
 t0=$(date +%s)
 ./run$RUN.exe

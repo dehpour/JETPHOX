@@ -59,6 +59,15 @@ while(<EREAD>) {
   }
 }
 close (EREAD);
+# LHAPDF path: if the parameter file does not point to an LHAPDF installation (e.g. the default /usr/local or a placeholder), use the one of lhapdf-config on PATH
+if (! -x $hash_var{"lhapdf_path"}."/bin/lhapdf-config") {
+  $prefix_lhapdf = `lhapdf-config --prefix 2>/dev/null`;
+  chomp($prefix_lhapdf);
+  if ($prefix_lhapdf ne "") {
+    print "LHAPDF path $hash_var{\"lhapdf_path\"} not found, using $prefix_lhapdf (from lhapdf-config)\n";
+    $hash_var{"lhapdf_path"} = $prefix_lhapdf;
+  }
+}
 #pour selectionner une sortie histogramme ou ntuple
 $histo = $hash_var{"choix_histo"};
 # nom pour creer le chemin des directories ou seront sauves les fichiers .bs 
