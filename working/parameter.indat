@@ -124,6 +124,7 @@ TRUE
 #	  09:  BFGW large Ng
 #	  10: BFGW low Ng
 #       11: KKKS08 (into heavy-quark hadrons)
+#       16: NNFF1.0 (LHAPDF sets NNFF10_<hadron>_nlo/_lo; yy = 10, 11, 13, 14, 20, 21, 24, 25, 30, 31, 32, 33)
 #
 # yy = hadron label:             
 #

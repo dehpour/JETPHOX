@@ -130,11 +130,13 @@ else {
   $target = "onehad";
 }
 #
-if ($set_ff > 15) {
+if ($set_ff > 16) {
   print "This set does not exist\n";
 }
 @tab_nom_ff = qw (akk08 dss hkns akk05
 bkk kkp kretzer bfgwbest bfgwlarge bfgwlow kkks08 );
+# FF sets with a grid directory to link (16 = NNFF1.0 is read through LHAPDF)
+$dir_ff = "";
 if ( ($set_ff <= 4) || ($set_ff == 7) || ($set_ff == 11) ) {
 $dir_ff = $tab_nom_ff[$set_ff-1];
 $path_ff = "../frag/".$tab_nom_ff[$set_ff-1];
@@ -371,7 +373,7 @@ foreach $process (@list_process) {
 #  print EALL "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:\$ROOTSYS/lib\n";
   print EALL "./".$target.$name_bs.".exe < $name_dat.dat > $name_dir/jetphox.log\n";
   print EALL "rm $name_dat.dat\n";
-  print EALL "rm -rf $dir_ff\n";
+  if ($dir_ff) {print EALL "rm -f $dir_ff\n";}
   if ($dir_npdf) {print EALL "rm -f $dir_npdf\n";}
 } 
 close(EALL);

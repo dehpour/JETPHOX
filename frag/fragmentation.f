@@ -41,7 +41,10 @@ c dummy values
       xdtbp=1d-15
 c end dummy value
 c      print*, iff
-      if(ih3.eq.70) then
+      if(iff.eq.16) then
+        call frag_nnff10(x,q,ih3,iorder,xdup,xdubp,xddp,
+     #xddbp,xdsp,xdsbp,xdcp,xdcbp,xdbp,xdbbp,xdtp,xdtbp,xdgp)
+      elseif(ih3.eq.70) then
         call frag_neutrals(x,q,iff,iorder,xdup,xdubp,xddp,
      #xddbp,xdsp,xdsbp,xdcp,xdcbp,xdbp,xdbbp,xdtp,xdtbp,xdgp)
       else
@@ -860,4 +863,33 @@ C 	ih3=dummy, always NLO
       xdtp = 0.d0
       xdtbp = 0.d0
       return
+      end
+
+c --------------------------------------------------------
+c     NNFF1.0 through LHAPDF 6 (C++ bridge nnff10_bridge.cc). Returns z*D(z,Q); ih3 is the hadron code yy.
+      subroutine frag_nnff10(z,q,ih3,iorder,xdup,xdubp,xddp,
+     #xddbp,xdsp,xdsbp,xdcp,xdcbp,xdbp,xdbbp,xdtp,xdtbp,xdgp)
+      implicit none
+      integer ih3,iorder,ierr
+      double precision z,q,ff(-5:5)
+      double precision xdup,xdubp,xddp,xddbp,xdsp,xdsbp
+      double precision xdcp,xdcbp,xdbp,xdbbp,xdtp,xdtbp,xdgp
+
+      call jetphox_nnff10(ih3,iorder,z,q,ff,ierr)
+      if (ierr.ne.0) stop 1
+
+c     ff(1) = d, ff(2) = u, ..., ff(0) = gluon, negative = antiquarks.
+      xdup  = ff(2)
+      xdubp = ff(-2)
+      xddp  = ff(1)
+      xddbp = ff(-1)
+      xdsp  = ff(3)
+      xdsbp = ff(-3)
+      xdcp  = ff(4)
+      xdcbp = ff(-4)
+      xdbp  = ff(5)
+      xdbbp = ff(-5)
+      xdtp  = 0.d0
+      xdtbp = 0.d0
+      xdgp  = ff(0)
       end

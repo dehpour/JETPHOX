@@ -171,7 +171,7 @@ bases:
 	cd $(GRACELDIR); make -f $(MAKEBASES);
 
 fraglib:
-	cd $(FRAGDIR);make "FC = $(FC)";
+	cd $(FRAGDIR);make "FC = $(FC)" "LHAPDF_CONFIG = $(LHAPDF_CONFIG)";
 
 npdflib:
 	cd $(NPDFDIR);make "FC = $(FC)" "LHAPDF_CONFIG = $(LHAPDF_CONFIG)";
