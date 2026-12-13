@@ -73,6 +73,10 @@ if ($base_dir) {
   $main_directory =join("/",$base_dir,$main_directory);
 }
 # test : no jet algo if ntuple is selected
+# AKK08 (01) and NNFF1.0 (16) get the hadron mass in the kinematics, but only in the histograms
+if (($hash_var{"choix_histo"} eq "ntuple") && ($hash_var{"frag"} =~ /^(01|16)/) && ($hash_var{"frag"} !~ /00$/)) {
+  print "Warning: with the ntuple output the hadron stays massless (the hadron mass is put in the kinematics only for the histograms)\n";
+}
 if (($hash_var{"choix_histo"} eq "ntuple") && $hash_var{"ifjet"} != 0){
   print "If the option ntuple is selected, please select the inclusive photon mode (and not photon+jet)\n";
   exit(8);
