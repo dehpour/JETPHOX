@@ -9,12 +9,21 @@
   - `working/Makefile`: `root-config` from `PATH`.
   - `working/start.pl`: runs as `perl start.pl` (it finds its own `.pm` files); `${pt_max}D0` fix (needed when $\sqrt{s}/2$ is not an integer); `dssz` added so that nPDF code 10 (DSSZ) works.
 - **HTCondor** submission (`condor/`): one single-core job per parameter file, each in its own scratch copy, so many runs go in parallel (JETPHOX itself is single-threaded).
+- **nNNPDF3.0 nuclear PDFs** through LHAPDF 6: nPDF code `12` (`pdfa/nnnpdf30_bridge.cc`, `pdfa/pdfa.f`). The nucleus is the one of H1/H2 (`aaazzz`, e.g. `004002` = $^4$He). JETPHOX takes the bound-proton/free-proton ratio of nNNPDF3.0 and applies it to its own proton PDF. Available $A$: 2, 4, 6, 9, 12, 14, 16, 27, 31, 40, 56, 64, 108, 119, 131, 184, 197, 208. NLO only, central member.
 
 ## Install
 
 Needs gfortran (≥ 10), a C++ compiler, perl, [LHAPDF 6](https://lhapdf.hepforge.org) and [ROOT](https://root.cern), with `lhapdf-config` and `root-config` on `PATH`.
 
-Build and run from `working/`:
+For nPDF code 12, download the nNNPDF3.0 sets once into a folder of your choice (`<sets>`): the free proton `p` plus the nuclei you need (here $^4$He and $^{208}$Pb). Then add the folder to the LHAPDF search path (needed in every new shell):
+
+```bash
+cd <sets>
+for s in p p_He4 p_Pb208; do wget -qO- https://data.nnpdf.science/nNNPDF30/pdfs/releases/nNNPDF30_nlo_as_0118/nNNPDF30_nlo_as_0118_$s.tar.gz | tar xz; done
+export LHAPDF_DATA_PATH=<sets>:$LHAPDF_DATA_PATH
+```
+
+Then build and run from `working/`:
 
 ```bash
 sed -i "s|^/usr/local\$|$(lhapdf-config --prefix)|" parameter.indat   # LHAPDF path

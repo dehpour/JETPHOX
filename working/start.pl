@@ -141,14 +141,19 @@ $path_ff = "../frag/".$tab_nom_ff[$set_ff-1];
 system("ln -f -s $path_ff .");}
 # link for nPDF sets
 $npdfset=$hash_var{"nuclear_pdf"};
+$dir_npdf = "";
 if ( $npdfset>0 ){
 @tab_nom_npdf = qw (nds nds eks98 eps08 hkn04 eps09 hkn07 fgs10 fgs10 dssz );
 if ( ($npdfset >=601)&&($npdfset<=631) ){
   $npdfset=6;
 }
-$dir_npdf = $tab_nom_npdf[$npdfset-1];
-$path_npdf = "../pdfa/".$tab_nom_npdf[$npdfset-1];
-system("ln -f -s $path_npdf .");}
+# sets read through LHAPDF (code 12) have no grid directory to link
+if (defined $tab_nom_npdf[$npdfset-1]) {
+  $dir_npdf = $tab_nom_npdf[$npdfset-1];
+  $path_npdf = "../pdfa/".$dir_npdf;
+  system("ln -f -s $path_npdf .");
+}
+}
 ################################################################################
 # modifie le Makefile si necessaire
 ################################################################################
@@ -367,7 +372,7 @@ foreach $process (@list_process) {
   print EALL "./".$target.$name_bs.".exe < $name_dat.dat > $name_dir/jetphox.log\n";
   print EALL "rm $name_dat.dat\n";
   print EALL "rm -rf $dir_ff\n";
-  if ( $npdfset>0 ){print EALL "rm -rf $dir_npdf \n";}
+  if ($dir_npdf) {print EALL "rm -f $dir_npdf\n";}
 } 
 close(EALL);
 system("chmod +x $executable");

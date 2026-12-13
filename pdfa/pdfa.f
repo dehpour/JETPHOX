@@ -29,6 +29,7 @@ c ish=7  HKN07 LO/NLO
 c ish=8  FGS10 LO/NLO mode 1
 c ish=9  FGS10 LO/NLO mode 2
 c ish=10 DSSZ NLO
+c ish=12 nNNPDF3.0 NLO (LHAPDF6), central member
 c -------------------------
 
 c -------------------------
@@ -42,6 +43,15 @@ c -------------------------
 	rc=1.D0
 	rb=1.D0
 	rg=1.D0
+      if (ish.eq.12) then
+         if (A.eq.1.D0) return
+         if (.not.nlo) then
+            write(*,*) 'pdfa: nNNPDF3.0 requires NLO'
+            stop 1
+         endif
+         call pdfa_nnnpdf30(x,Q,A,ruv,rdv,ru,rd,rs,rc,rb,rg)
+         return
+      endif
 	if ((ish.eq.0).or.(A.le.2.D0)) return ! no shadowing corrections
 c	if (ish.eq.0) return ! no shadowing corrections
 c -------------------------
@@ -185,3 +195,40 @@ c 	print*, 'nlo ',nlo,ish,x,Q,A,ruv,rdv,ru,rd,rs,rc,rg
 	RETURN
 	END
 C ---------------------------------------------------
+
+C     nNNPDF3.0: ratios bound proton / free proton, applied by JETPHOX to its own proton PDF.
+      subroutine pdfa_nnnpdf30(x,q,a,ruv,rdv,ru,rd,rs,rc,rb,rg)
+      implicit none
+      double precision x,q,a,ruv,rdv,ru,rd,rs,rc,rb,rg
+      double precision fa(-5:5),fp(-5:5),pdfa_nnratio
+      integer ia,ierr
+      external pdfa_nnratio
+
+      ia = nint(a)
+      if (a.ne.dble(ia)) then
+         write(*,*) 'pdfa: expected an integer mass number ',a
+         stop 1
+      endif
+
+C     The C++ bridge (nnnpdf30_bridge.cc) gives x*f for the flavours -5..5: 0 = g, 1 = d, 2 = u, negative = antiquarks.
+      call jetphox_nnnpdf30(ia,x,q,fa,fp,ierr)
+      if (ierr.ne.0) stop 1
+
+      ruv = pdfa_nnratio(fa(2)-fa(-2),fp(2)-fp(-2))
+      rdv = pdfa_nnratio(fa(1)-fa(-1),fp(1)-fp(-1))
+      ru = pdfa_nnratio(fa(-2),fp(-2))
+      rd = pdfa_nnratio(fa(-1),fp(-1))
+      rs = pdfa_nnratio(fa(3),fp(3))
+      rc = pdfa_nnratio(fa(4),fp(4))
+      rb = pdfa_nnratio(fa(5),fp(5))
+      rg = pdfa_nnratio(fa(0),fp(0))
+      end
+
+      double precision function pdfa_nnratio(bound,free)
+      implicit none
+      double precision bound,free
+
+C     If the free-proton PDF is zero (e.g. below a heavy-quark threshold) the ratio is undefined: use 1 there.
+      pdfa_nnratio = 1.d0
+      if (free.ne.0.d0) pdfa_nnratio = bound/free
+      end

@@ -68,6 +68,8 @@ BASESLIB      = bases
 #PATHLHAPDF	= /grid_sw/soft-dev-lapp/LAPPSL6/x86_64/lhapdf/5.9.1
 PATHLHAPDF	= /grid_sw/soft-dev-lapp/LAPPSL6/x86_64/lhapdf/pro
 LHAPDFLIB	= $(PATHLHAPDF)/lib/libLHAPDF.so
+# use the lhapdf-config of PATHLHAPDF if it exists, else the one on PATH (start.pl builds the libraries before it writes PATHLHAPDF)
+LHAPDF_CONFIG	= $(firstword $(wildcard $(PATHLHAPDF)/bin/lhapdf-config) lhapdf-config)
 #------------------------------
 
 #
@@ -172,7 +174,7 @@ fraglib:
 	cd $(FRAGDIR);make "FC = $(FC)";
 
 npdflib:
-	cd $(NPDFDIR);make "FC = $(FC)";
+	cd $(NPDFDIR);make "FC = $(FC)" "LHAPDF_CONFIG = $(LHAPDF_CONFIG)";
 
 clean:	
 	rm -f *.exe

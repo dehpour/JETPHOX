@@ -98,6 +98,7 @@ TRUE
 # 8 FGS10 (set I)
 # 9 FGS10 (set II)
 # 10 DSSZ (NLO)
+# 12 nNNPDF3.0 (NLO, LHAPDF sets nNNPDF30_nlo_as_0118_p and _p_<A>, A from H1/H2)
 0
 ################################################################
 #                     FRAGMENTATION FUNCTION
