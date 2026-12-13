@@ -74,7 +74,7 @@ LHAPDFLIB	= $(PATHLHAPDF)/lib/libLHAPDF.so
 #------------------------------------------------------------------------------
 
 #~ ROOTCONFIG   := /usr/bin/root-config
-ROOTCONFIG   := /LINUX/LAPPSL5/64bits/Root/pro/bin/root-config
+ROOTCONFIG   := root-config
 
 ARCH         := $(shell $(ROOTCONFIG) --arch)
 PLATFORM     := $(shell $(ROOTCONFIG) --platform)

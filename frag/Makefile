@@ -8,7 +8,7 @@ VPATH = bfg:akk05:akk08:bfgw:bkk:dss:hkns: \
 	fgs10:hkm01:hkn04:hkn07
 FC         = g95
 LINKER     = $(FC)
-FFLAGS     = -g
+FFLAGS     = -g -fallow-argument-mismatch -std=legacy
 
 %.o : %.f
 	$(FC) -c -o $@ $(FFLAGS) $<

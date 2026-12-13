@@ -6,6 +6,8 @@
 ################################################################################
 # nom des fichiers de parametres
 ################################################################################
+# find Histo_equi.pm etc. next to this script (perl >= 5.26 dropped "." from @INC)
+BEGIN { my $d = $0; $d =~ s{[^/]*$}{}; unshift @INC, ($d eq "" ? "." : $d); }
 use Histo_equi;
 use Histo_nonequi;
 #
@@ -140,7 +142,7 @@ system("ln -f -s $path_ff .");}
 # link for nPDF sets
 $npdfset=$hash_var{"nuclear_pdf"};
 if ( $npdfset>0 ){
-@tab_nom_npdf = qw (nds nds eks98 eps08 hkn04 eps09 hkn07 fgs10 fgs10 );
+@tab_nom_npdf = qw (nds nds eks98 eps08 hkn04 eps09 hkn07 fgs10 fgs10 dssz );
 if ( ($npdfset >=601)&&($npdfset<=631) ){
   $npdfset=6;
 }
@@ -255,7 +257,7 @@ foreach $process (@list_process) {
   print ES "-6.D0 \t\t value of ymin for the parton forming the jet\n";
   print ES "$hash_var{\"ptmax\"} \t\t value of ptmax in GeV for the photon\n";
   print ES "$hash_var{\"ptmin\"} \t\t value of ptmin in GeV for the photon\n";
-  print ES "$pt_max.D0 \t\t value of ptmax in GeV for the jet\n";
+  print ES "${pt_max}D0 \t\t value of ptmax in GeV for the jet\n";
   print ES "0.D0 \t\t value of ptmin in GeV for the jet\n";
   print ES "$hash_var{\"frag\"} \t\t type of fragmentation functions for photon/hadron :21 owens, 22 bourhis\n";
   print ES "$hash_var{\"ptm\"} \t\t value of PTM in GeV\n";

@@ -1,4 +1,5 @@
 FC = g95
+FFLAGS = -fallow-argument-mismatch -std=legacy
 #~ FC = g77
 AR = /usr/bin/ar
 RANLIB = /usr/bin/ranlib
