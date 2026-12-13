@@ -166,6 +166,7 @@ TRUE
 #       3 mgg*cm,
 #       4 cm*pt_photon
 #       5 cm*pt_photon*sqrt((1+exp(-2*abs(y*)))/2)
+#       6 cm*sqrt(pt_hadron^2+mh^2), mh from the FF hadron code yy (pi, K, K0, p, Lambda, eta, D; h+- uses the pion mass; photon 0)
 # pt3 and pt4 are the transverse momentum of the two photons, mgg is 
 # the invariant mass of them, y* = (y_photon-y_jet)/2
 #

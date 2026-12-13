@@ -297,7 +297,7 @@ foreach $process (@list_process) {
   print ES "$hash_var{\"nb_try\"} \t\t nb of try for spring\n";
   $temp = list_to_hash1(\@list_process,[split(/,/,$hash_var{"accuracy"})])->{$process};
   print ES "$temp \t\t accuracy in per cent for Bases\n";
-  print ES "$hash_var{\"choix_scale\"} \t\t choice of the scale:1 (pt3+pt4)*cm, 2 sqrt(pt3^2+pt4^2)*cm, 3 mgg*cm, 4 cm*pt_photon\n";
+  print ES "$hash_var{\"choix_scale\"} \t\t choice of the scale:1 (pt3+pt4)*cm, 2 sqrt(pt3^2+pt4^2)*cm, 3 mgg*cm, 4 cm*pt_photon, 5 cm*pt_photon*sqrt((1+exp(-2*abs(y*)))/2), 6 cm*sqrt(pt^2+mh^2)\n";
   print ES "$hash_var{\"cm_M\"} \t\t value of cm for initial state factorisation scale\n";
   print ES "$hash_var{\"cm_mu\"} \t\t value of cm for renormalisation scale\n";
   print ES "$hash_var{\"cm_MF\"} \t\t value of cm for final state factorisation scale\n";
