@@ -8,6 +8,7 @@
   - `frag/Makefile`, `pdfa/Makefile`: `-fallow-argument-mismatch -std=legacy`.
   - `working/Makefile`: `root-config` from `PATH`.
   - `working/start.pl`: runs as `perl start.pl` (it finds its own `.pm` files); `${pt_max}D0` fix (needed when $\sqrt{s}/2$ is not an integer); `dssz` added so that nPDF code 10 (DSSZ) works.
+- **HTCondor** submission (`condor/`): one single-core job per parameter file, each in its own scratch copy, so many runs go in parallel (JETPHOX itself is single-threaded).
 
 ## Install
 
@@ -22,3 +23,13 @@ perl start.pl          # builds everything, default card: p+p, CT10
 ```
 
 The ROOT histograms are written to `pawres/`. If this JETPHOX was already built before these changes, run `make clean` in `working/` first.
+
+## HTCondor
+
+From `working/`, in the same environment:
+
+```bash
+../condor/jetphox_submit.sh run1.indat run2.indat ...
+```
+
+The libraries are built or updated before submitting; each job builds its own executable, so nothing has to be compiled by hand. Every parameter file needs its own run name and histo name.
